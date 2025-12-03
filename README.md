@@ -22,4 +22,5 @@ then navigate in your browser to localhost:3000 - google chrome so you can see w
 /src/app/page.tsx
 /src/app/services.tsx ...
 
+Bugs:
 
