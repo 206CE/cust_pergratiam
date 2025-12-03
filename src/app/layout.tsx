@@ -4,6 +4,11 @@ import type { Metadata } from "next";
 /* This is where the CSS file is where the styling comes from */
 import "./globals.css";
 
+/* next component replacing <img />  */
+import Image from "next/image";
+
+/* next component replacing <a /> */
+import Link from "next/link";
 /* FONT : we can make component if you like */
 
 /* OLD: */
@@ -74,17 +79,38 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${josefin.variable} antialiased`}
-      >
+      <body className={`${josefin.variable} antialiased`}>
+        <div>Background</div>
         <header>
-
+          {/* LOGO */}
+          <Image
+            src={"/perGratiam_Logo.png"}
+            alt="Company Logo"
+            width={100}
+            height={100}
+          />
+          <span> Per-Gratiam </span>
+          {/* Navigation */}
+          <nav className="fixed flex flex-row">
+            <Link href={"/"}>Home</Link>
+            <Link href={"/about"}>About</Link>
+            <Link href={"/services/life"}>Life Coaching</Link>
+            <Link href={"/services/addiction"}>Addiction Counselling</Link>
+            <Link href={"/services/trauma"}>Trauma-Informed Care</Link>
+            <Link href={"/services/workplace"}>
+              Workplace & Employee Counselling
+            </Link>
+            <Link href={"/services/career"}>
+              Workplace & Employee Counselling
+            </Link>
+            <Link href={"/services/crisis"}>24/7 Crisis Control</Link>
+            <Link href={"/testimonials"}>Testimonials</Link>
+            <Link href={"/resources"}>Resources</Link>
+            <Link href={"/Contact"}>Contact</Link>
+          </nav>
         </header>
         {/* Analitics Google analitics & Sentry */}
-        {/* <div classname="background"... */}
         <header>
-          {/* Logo (Picture and text)*/}
-          {/* Navigation (menu) <nav> */}
           {/* Notifications */}
           {/* CallToAction (advertisement) */}
         </header>
