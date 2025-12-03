@@ -19,4 +19,7 @@ then navigate in your browser to localhost:3000 - google chrome so you can see w
 ### First steps for me...
 
 /src/app/layout.tsx
+/src/app/page.tsx
+/src/app/services.tsx ...
+
 

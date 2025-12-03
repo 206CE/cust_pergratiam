@@ -1,16 +1,60 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/* FONT 
+SELECTION : we can make component if you like */
+
+/* OLD: */
+import { Josefin_Sans } from "next/font/google";
+
+const josefin = Josefin_Sans({
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  variable: "--font-josefin",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+
+
+
+/* SearchEngineOptimization */
+
+/* OLD
+
+export const metadata = {
+  title: "Per-Gratiam - Professional Counselling Services",
+  description:
+    "Offering professional counselling services including life coaching, addiction counselling, trauma-informed care, and more.",
+  keywords:
+    "counselling, life coaching, addiction counselling, trauma care, workplace counselling, career coaching",
+  author: "206CE",
+  metadataBase: new URL("https://206ce.github.io"),
+  openGraph: {
+    title: "",
+    description: "",
+    url: "",
+    siteName: "",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Per-Gratiam Banner",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@", // Your Twitter handle
+    description: "Website development",
+    images: ["/og-image.jpg"],
+  },
+  icons: {
+    icon: "/Logo.png",
+  },
+}; 
+*/
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +69,23 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${josefin.variable} antialiased`}
       >
+        {/* Analitics Google analitics & Sentry */}
+        {/* <div classname="background"... */}
+        <header>
+          {/* Logo (Picture and text)*/}
+          {/* Navigation (menu) <nav> */}
+          {/* Notifications */}
+          {/* CallToAction (advertisement) */}
+        </header>
         {children}
+        <footer>
+          {/* CTA Horizontal (advertisement) */}
+          {/* Left Bottom Social Media menu or links */}
+          {/* Right Bottom ... */}
+          {/* Copy Write our trademark*/}
+        </footer>
       </body>
     </html>
   );
