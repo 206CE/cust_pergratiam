@@ -1,67 +1,6 @@
-/* This is my Logo component */
-import Logo from "@/Components/Content/Logo";
-
-/* This is my Navigation component  */
-import Navigation from "@/Components/Nav/Navigation";
-
-const nItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  {
-    label: "Services",
-    dropdown: [
-      { label: "Life Coaching", href: "/services/life" },
-      { label: "Addiction Counselling", href: "/services/addiction" },
-      { label: "Trauma-Informed Care", href: "/services/trauma" },
-      {
-        label: "Workplace & Employee Counselling",
-        href: "/services/workplace",
-      },
-      { label: "24/7 Crisis Control", href: "/services/crisis" },
-    ]}, 
-    {label:"Testimonials",href:"testimonials"},
-    {label:"Resources",href:"/resources"},
-    {label:"Contact",href:"/contact"},
-  
-];
-/*          <nav className="fixed flex flex-row">
-            
-            <Link href={"/services/career"}>
-              Workplace & Employee Counselling
-            </Link>
-            <Link href={"/services/crisis"}>24/7 Crisis Control</Link>
-            <Link href={"/testimonials"}>Testimonials</Link>
-            <Link href={"/resources"}>Resources</Link>
-            <Link href={"/Contact"}>Contact</Link>
-          </nav> */
-
-/* This is what next use to do meta data for SEO */
+/* SEO*/
 import type { Metadata } from "next";
 
-/* This is where the CSS file is where the styling comes from */
-import "./globals.css";
-
-/* next component replacing <img />  */
-import Image from "next/image";
-
-/* next component replacing <a /> */
-import Link from "next/link";
-
-/* OLD: */
-/* This is a google font name that I am importing from next/font/google */
-import { Josefin_Sans } from "next/font/google";
-
-/* declaring a variable called josefin */
-const josefin = Josefin_Sans({
-  /* other subsets are arabic or mandirin etc.*/
-  subsets: ["latin"],
-  /* different weights are different bold ness, cant remember.  */
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
-  /* this is a valriable name used in css just something tailwind uses, dont know why */
-  variable: "--font-josefin",
-});
-
-/* SearchEngineOptimization */
 export const metadata: Metadata = {
   title: "Per-Gratiam - Professional Counselling Services",
   description:
@@ -99,6 +38,66 @@ export const metadata: Metadata = {
   },
 };
 
+/* CSS */
+import "./globals.css";
+
+/* FONT */
+import { Josefin_Sans } from "next/font/google";
+
+const josefin = Josefin_Sans({
+  /* other subsets are arabic or mandirin etc.*/
+  subsets: ["latin"],
+  /* different weights are different bold ness, cant remember.  */
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  /* this is a valriable name used in css just something tailwind uses, dont know why */
+  variable: "--font-josefin",
+});
+
+/* LAYOUT */
+import Container from "@/Components/Layout/Container";
+
+/* LOGO */
+import Logo from "@/Components/Content/Logo";
+
+/* NAV */
+import Navigation from "@/Components/Nav/Navigation";
+
+const nItems = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  {
+    label: "Services",
+    dropdown: [
+      { label: "Life Coaching", href: "/services/life" },
+      { label: "Addiction Counselling", href: "/services/addiction" },
+      { label: "Trauma-Informed Care", href: "/services/trauma" },
+      {
+        label: "Workplace & Employee Counselling",
+        href: "/services/workplace",
+      },
+      { label: "24/7 Crisis Control", href: "/services/crisis" },
+    ],
+  },
+  { label: "Testimonials", href: "testimonials" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
+];
+
+/* CTA */
+import Cta from "@/Components/Ctas/Cta";
+
+
+
+/* SOCIAL */
+import Social from "@/Components/Nav/Social";
+
+const social = [
+  "1","2"
+];
+
+/* CONTACT INFO */
+import ContactInfo from "@/Components/Content/ContactInfo";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -106,31 +105,44 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${josefin.variable} antialiased`}>
-        <div>Background</div>
-        <header>
+      <body className={`${josefin.className} antialiased`}>
+        {/* BACKGROUND */}
+        <div className="bg-(--bg-primary)"></div>
+        {/* HEADER */}
+        <Container
+          as={"header"}
+          className="flex flex-row fixed bg-(--bg-primary) left-0 top-0 items-center w-full border-b border-(--border)"
+        >
           {/* LOGO */}
-          <Logo
-            text="Per-Gratiam"
-            imagePath="/perGratiam_Logo.png"
-            size={100}
+          <div className="mx-2 shrink-0">
+            <Logo
+              text="Per-Gratiam"
+              imagePath="/perGratiam_Logo.png"
+              size={100}
+            />
+          </div>
+          {/* NAV */}
+          <Navigation items={nItems} itemClassName=" btn mx-2 md:text-2xl lg:text-2xl bg-(--bg-primary)" />
+          {/* CTA  */}
+          <Cta
+            ctas={[{ label: "Contact Now!", href: "/contact" }]}
+            itemClassFormat="hidden md:block btn ml-20 border p-5"
           />
-
-          {/* Navigation */}
-          <Navigation items={nItems} />
-        </header>
-        {/* Analitics Google analitics & Sentry */}
-        <header>
-          {/* Notifications */}
-          {/* CallToAction (advertisement) */}
-        </header>
+          {/* LANG */}
+        </Container>
         {children}
-        <footer>
-          {/* CTA Horizontal (advertisement) */}
-          {/* Left Bottom Social Media menu or links */}
-          {/* Right Bottom ... */}
-          {/* Copy Write our trademark*/}
-        </footer>
+        {/* FOOTER */}
+        <Container as={"footer"} className="p-3 flex flex-col border-t boreder-(--border)">
+          {/* CTA Horizontal */}
+          {/* PRIVACY */}
+          {/* TERMS */}
+          {/* TRUST (badges) */}
+          {/* SOCIAL */}
+          <Social urls={social} linkStyle="" />
+          {/* CONTACT INFO */}
+          <ContactInfo cellphone="" email="" />
+          {/* COPY */}
+        </Container>
       </body>
     </html>
   );

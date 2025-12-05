@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Typography */
+
+  --text-primary: #e5dbb7;
+  --text-secondary: #e5dbb7;
+  --text-tertiary: #e5dbb7;
+  --text-disabled: ;
+  --text-inverted: ;
+  --text-link: ;
+  --text-link-hover: ;
+
+
+/* Backgrounds/Surfaces */
+  
+  --bg-primary: #132148;
+  --bg-secondary: #132148;
+  --bg-tertiary: ;
+  --bg-hover: #132148;
+  --bg-inverted: ;
+  --bg-overlay: ;
+
+
+  /* Borders & Dividers */
+
+  --border: #b5b7c6;
+  --divider: ;
+
+  /* Brand Colors */
+
+   --primary: #FFD166; 
+  --primary-light: ;
+  --primary-dark: ;
+
+  --secondary: #4F83CA; 
+  --secondary-light: ;
+  --secondary-dark: ;
+
+  --tertiary: #FF6B35;   
+  --tertiary-light: ;
+  --tertiary-dark: ;
+
+/* Feedback colors */
+  
+  --success: #7ED321;              /* Green = System Stable */
+  --warning: #FFA700;              /* Warning / Caution Mode */
+  --error: #FF3B30;                /* Error / Critical Alert */
+  --info: ;
+
+/* Interactive Elements */
+
+    /* === Hover States & Variants === */
+  --primary-hover: #b5b7c6;
+  --secondary-hover: #3D6BC0;
+  --tertiary-hover: #E05A2C;
+
+  --btn-bg: var(--bg-secondary);
+  --btn-text: var(--text-primary);
+  --btn-hover-bg: var(--color-primary-dark);
+  --btn-hover-text: var(--primary-hover)
+  --btn-disabled-bg: var(--color-gray-300);
+  --btn-disabled-text: var(--color-gray-500);
+
+  --input-bg: var(--color-white);
+  --input-border: var(--color-gray-300);
+  --input-focus: var(--color-primary);
+  --input-placeholder: var(--color-gray-400);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.btn {
+  background-color: var(--btn-bg);
+  color:var(--btn-text);  
+  transition: transform 300ms ease;
+  transform: translate(0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.btn:hover {
+  color:var(--primary-hover);
+  transform: scale(1.10) translate(0);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-primary);
+  color: var(--text-primary);
   font-family: Arial, Helvetica, sans-serif;
 }

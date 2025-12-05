@@ -1,10 +1,35 @@
+import Hero from "@/Components/Ctas/Hero";
+import FeatureList from "@/Components/Content/FeatureList";
+import Container from "@/Components/Layout/Container";
+
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        {/* Hero Section */}
+    <div className="">
+      <main className="">
+        <Container as={"section"} className="">
+          {/* Hero Section */}
+          <div className="mt-30"></div>
+          <Hero title="Title" tagline="Tagline" ctas={[{label:"Label",href:"Link"}]} imageSrc="" imageAlt="" imageSize={100} itemformat="btn border"/>
+        </Container>
+        <Container as={"section"} className="">
+          <FeatureList
+            heading="Services we Offer"
+            subheading="We are here for you"
+            features={[
+              {
+                title: "Addiction Counseling",
+                description: "Description",
+                icon: "",
+                imageUrl: "",
+                imageSize: 100,
+                link: { label: "More...", href: "/services/adicion" },
+              },
+            ]}
+          />
+        </Container>
+
         {/* ... */}
         <Image
           className="dark:invert"

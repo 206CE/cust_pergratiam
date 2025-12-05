@@ -1,5 +1,6 @@
 /* 1.0.0
 
+Bug: if Container empty then remove {children}
 
 */
 
@@ -17,7 +18,7 @@ function Container({
   as: Tag = "div",
 }: ContainerProps) {
   return (
-    <Tag className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>
+    <Tag className={`${className}`}>
       {children}
     </Tag>
   );

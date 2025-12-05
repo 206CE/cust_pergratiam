@@ -40,7 +40,7 @@ const Hero: React.FC<HeroProps> = ({
   itemformat
 }) => {
   return (
-    <section className="p-5">
+    <section className="p-5 flex flex-col items-center">
       <div className="">
         {/* Optional image display */}
         <div className=" flex justify-center">

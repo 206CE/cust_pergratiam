@@ -22,5 +22,38 @@ then navigate in your browser to localhost:3000 - google chrome so you can see w
 /src/app/page.tsx
 /src/app/services.tsx ...
 
-Bugs:
+To Do:
+Metadata:
+> OpenGraph details
+> Twitter details
 
+CSS
+> Test Responsiveness for mobile
+
+
+Layout.tsx
+
+> Create Component LANG: Afrikaans/English versions.
+> Create Component CTA Horizontal: Call to action full width animated
+> Create Component Privacy Statement
+> Create Component Terms & Conditions
+> Create Component Trust Badges
+> Create Component Copy right.
+> Get Social Media urls of client
+> Get Client Phone and Email
+
+
+Next Itteration:
+
+OpenGraph & Twitter
+LANG component
+Copyright component
+Social media urls
+Client phone and email
+Complete Main Page
+
+Then:
+
+About
+Contact
+Streamline
