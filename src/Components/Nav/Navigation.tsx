@@ -1,5 +1,7 @@
 /* 1.0.1
-
+  Dependencies:
+    npm install @headlessui/react
+    npm install react-icons
 
   Explanation:
 
