@@ -54,13 +54,13 @@ const josefin = Josefin_Sans({
 });
 
 /* LAYOUT */
-import Container from "@/Components/Layout/Container";
+import Container from "@/_Components/Layout/Container";
 
 /* LOGO */
-import Logo from "@/Components/Content/Logo";
+import Logo from "@/_Components/Content/Logo";
 
 /* NAV */
-import Navigation from "@/Components/Nav/Navigation";
+import Navigation from "@/_Components/Nav/Navigation";
 
 const nItems = [
   { label: "Home", href: "/" },
@@ -74,7 +74,7 @@ const nItems = [
       {
         label: "Workplace & Employee Counselling",
         href: "/services/workplace",
-      },
+      },{ label: "Career Coaching", href:"/services/career"},
       { label: "24/7 Crisis Control", href: "/services/crisis" },
     ],
   },
@@ -84,19 +84,19 @@ const nItems = [
 ];
 
 /* CTA */
-import Cta from "@/Components/Ctas/Cta";
+import Cta from "@/_Components/Ctas/Cta";
 
 
 
 /* SOCIAL */
-import Social from "@/Components/Nav/Social";
+import Social from "@/_Components/Nav/Social";
 
 const social = [
   "1","2"
 ];
 
 /* CONTACT INFO */
-import ContactInfo from "@/Components/Content/ContactInfo";
+import ContactInfo from "@/_Components/Content/ContactInfo";
 
 export default function RootLayout({
   children,
@@ -122,7 +122,7 @@ export default function RootLayout({
             />
           </div>
           {/* NAV */}
-          <Navigation items={nItems} itemClassName=" btn mx-2 md:text-2xl lg:text-2xl bg-(--bg-primary)" />
+          <Navigation items={nItems} itemClassName=" btn mx-2 md:text-2xl lg:text-2xl  " />
           {/* CTA  */}
           <Cta
             ctas={[{ label: "Contact Now!", href: "/contact" }]}
@@ -130,6 +130,7 @@ export default function RootLayout({
           />
           {/* LANG */}
         </Container>
+        <div className="mb-15"></div>
         {children}
         {/* FOOTER */}
         <Container as={"footer"} className="p-3 flex flex-col border-t boreder-(--border)">

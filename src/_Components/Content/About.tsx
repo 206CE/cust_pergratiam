@@ -1,19 +1,19 @@
 /* 1.0.0
 
-    Testing phase
+
 */
 
 // components/About.tsx
 
 import Image from "next/image";
 
-type AboutSection = {
+interface AboutSection  {
   heading: string;
   content: string;
   image?: string; // optional image URL
 };
 
-type AboutProps = {
+interface AboutProps  {
   companyName: string;
   tagline: string;
   description: string;

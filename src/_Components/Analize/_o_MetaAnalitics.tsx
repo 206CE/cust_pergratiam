@@ -4,7 +4,7 @@ Testing phase
   > Add Sentry
   > Add Google analitics 4
    
-*/
+
 
 // components/MetaAnalytics.tsx
 
@@ -67,14 +67,14 @@ const MetaAnalytics: React.FC<MetaAnalyticsProps> = ({
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="author" content={author} />
 
-      {/* Open Graph / Facebook */}
+      {/* Open Graph / Facebook }
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
       <meta property="og:url" content={url} />
 
-      {/* Twitter */}
+      {/* Twitter }
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
@@ -84,3 +84,4 @@ const MetaAnalytics: React.FC<MetaAnalyticsProps> = ({
 };
 
 export default MetaAnalytics;
+*/

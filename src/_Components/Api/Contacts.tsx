@@ -1,6 +1,7 @@
 "use client";
 
-/*  2.0.2
+import React from "react";
+/*  2.0.3
 
 
   Improvements:
@@ -13,7 +14,7 @@ CSS:
   --primary
   --text-primary
   --text-secondary
-  --surface
+  --bg-secondary
   
 
 
@@ -43,7 +44,7 @@ export default function Contacts() {
   }
 
   return (
-    <section className="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+    <section className="py-8 lg:py-16 px-4 mx-auto max-w-3xl">
       <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-center text-(--text-primary)">
         Contact Us
       </h2>
@@ -59,7 +60,7 @@ export default function Contacts() {
             Name:
           </label>
           <input
-            className="shadow-md bg-(--surface) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
+            className="shadow-md bg-(--bg-secondary) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
             type="text"
             id="name"
             required
@@ -73,7 +74,7 @@ export default function Contacts() {
             Email:
           </label>
           <input
-            className="shadow-md bg-(--surface) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
+            className="shadow-md bg-(--bg-secondary) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
             type="email"
             id="email"
             required
@@ -87,7 +88,7 @@ export default function Contacts() {
             Message:
           </label>
           <textarea
-            className="shadow-md bg-(--surface) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
+            className="shadow-md bg-(--bg-secondary) text-(--text-secondary) text-md block w-full p-2.5 mb-3"
             id="message"
             required
             rows={3}

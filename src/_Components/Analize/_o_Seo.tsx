@@ -1,5 +1,5 @@
 /* Pages Router use only not App router
- */
+ 
 
 import React from "react";
 import Head from "next/head";
@@ -44,3 +44,5 @@ const Seo: React.FC<CustomSeoProps> = ({
 };
 
 export default Seo;
+
+*/
